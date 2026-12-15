@@ -3428,8 +3428,12 @@ function renderRecent(){
       const el=document.createElement('div');el.className='file-card';
       const d=Math.floor((Date.now()-f.date)/86400000);
       const ds=d===0?'Today':d===1?'Yesterday':d+'d ago';
-      const type=f.type||'md';
-      const typeLabel=type==='pdf'?'<span class="fc-type pdf">PDF</span>':type==='docx'?'<span class="fc-type md" style="background:rgba(30,100,200,0.12);color:#4a90d9;">DOCX</span>':'<span class="fc-type md">MD</span>';
+      // Decide the type from the file extension, not the stored one: entries saved by
+      // older builds were stored as 'md' with the binary's raw bytes as "content",
+      // which rendered as one long line of base64 gibberish when clicked.
+      const _ext=(f.name.split('.').pop()||'').toLowerCase();
+      const type=(_ext==='pdf'||_ext==='docx'||_ext==='epub')?_ext:(f.type||'md');
+      const typeLabel=type==='epub'?'<span class="fc-type md" style="background:rgba(160,110,40,0.15);color:#c8923a;">EPUB</span>':type==='pdf'?'<span class="fc-type pdf">PDF</span>':type==='docx'?'<span class="fc-type md" style="background:rgba(30,100,200,0.12);color:#4a90d9;">DOCX</span>':'<span class="fc-type md">MD</span>';
       el.innerHTML=`<div class="fc-name">${escapeHtml(f.name)}</div><div class="fc-meta"><span>${ds}</span>${typeLabel}</div>`;
       el.onclick=()=>{
         if(type==='pdf'||type==='docx'||type==='epub'){

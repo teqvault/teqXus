@@ -1,4 +1,4 @@
-const CACHE = 'teqxus-v7-live43';
+const CACHE = 'teqxus-v8-live44';
 const ASSETS = [
   '/',
   '/index.html',
